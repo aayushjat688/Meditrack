@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intelligent Medication Adherence & Monitoring System</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../Css-Files/style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1><i class="fas fa-pills"></i> MediTrack Pro</h1>
+      <p>Intelligent Medication Adherence & Monitoring System</p>
+      
+      <div class="time-display">
+        <div>
+          <i class="fas fa-clock"></i>
+          <span class="current-time" id="currentTime">00:00:00</span>
+        </div>
+        <div class="current-date" id="currentDate">Loading...</div>
+      </div>
+    </div>
+    
+    <div class="navbar">
+      <a href="#" class="nav-link active" data-page="dashboard">
+        <i class="fas fa-chart-line"></i> Dashboard
+      </a>
+      <a href="#" class="nav-link" data-page="medications">
+        <i class="fas fa-prescription-bottle"></i> Medications
+      </a>
+      <a href="#" class="nav-link" data-page="schedule">
+        <i class="fas fa-calendar-check"></i> Schedule
+      </a>
+      <a href="#" class="nav-link" data-page="adherence">
+        <i class="fas fa-chart-pie"></i> Adherence
+      </a>
+      <a href="#" class="nav-link" data-page="reminders">
+        <i class="fas fa-bell"></i> Reminders
+      </a>
+      <a href="#" class="nav-link" data-page="analytics">
+        <i class="fas fa-analytics"></i> Analytics
+      </a>
+    </div>
+    
+    <div class="content">
+      <!-- PAGE 1: DASHBOARD -->
+      <div id="dashboard" class="page active">
+        <h2><i class="fas fa-home"></i> Dashboard</h2>
+        
+        <div class="alert alert-info">
+          <i class="fas fa-info-circle"></i>
+          <div>Welcome to MediTrack Pro! Monitor your medication adherence and stay healthy.</div>
+        </div>
+        
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h3>Adherence Rate</h3>
+            <div class="value" id="adherenceRate">92%</div>
+          </div>
+          <div class="stat-card">
+            <h3>Medications Today</h3>
+            <div class="value" id="medicationsToday">3</div>
+          </div>
+          <div class="stat-card">
+            <h3>Completed</h3>
+            <div class="value" id="completedToday">2</div>
+          </div>
+          <div class="stat-card">
+            <h3>Pending</h3>
+            <div class="value" id="pendingToday">1</div>
+          </div>
+        </div>
+        
+        <div class="chart-container">
+          <h3 style="margin-bottom: 15px; color: #333;" id="todayScheduleTitle">Today's Medication Schedule</h3>
+          <div id="dashboardSchedule"></div>
+        </div>
+        
+        <div style="margin-top: 30px;">
+          <h3 style="color: #333; margin-bottom: 15px;">Quick Stats</h3>
+          <p style="color: #666; margin-bottom: 10px;"><strong>This Week:</strong> <span id="weekAdherence">89%</span> adherence rate</p>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 89%"></div>
+          </div>
+          <p style="color: #666; margin: 20px 0 10px 0;"><strong>This Month:</strong> <span id="monthAdherence">91%</span> adherence rate</p>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 91%"></div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- PAGE 2: MEDICATIONS -->
+      <div id="medications" class="page">
+        <h2><i class="fas fa-prescription-bottle"></i> My Medications</h2>
+        
+        <div style="margin-bottom: 20px;">
+          <button class="btn btn-primary" onclick="openModal('addMedicationModal')">
+            <i class="fas fa-plus"></i> Add Medication
+          </button>
+        </div>
+        
+        <div id="medicationsContainer"></div>
+      </div>
+      
+      <!-- PAGE 3: SCHEDULE -->
+      <div id="schedule" class="page">
+        <h2><i class="fas fa-calendar-check"></i> Medication Schedule</h2>
+        
+        <div id="scheduleAlerts"></div>
+        
+        <div id="scheduleContent"></div>
+      </div>
+      
+      <!-- PAGE 4: ADHERENCE -->
+      <div id="adherence" class="page">
+        <h2><i class="fas fa-chart-pie"></i> Adherence Analysis</h2>
+        
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h3>Current Week</h3>
+            <div class="value">89%</div>
+          </div>
+          <div class="stat-card">
+            <h3>Current Month</h3>
+            <div class="value">91%</div>
+          </div>
+          <div class="stat-card">
+            <h3>All Time</h3>
+            <div class="value">88%</div>
+          </div>
+        </div>
+        
+        <div class="chart-container">
+          <h3 style="margin-bottom: 15px; color: #333;">Weekly Adherence Trend</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Day</th>
+                <th>Scheduled</th>
+                <th>Completed</th>
+                <th>Missed</th>
+                <th>Adherence</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Monday</strong></td>
+                <td>3</td>
+                <td>3</td>
+                <td>0</td>
+                <td><span class="badge badge-success">100%</span></td>
+              </tr>
+              <tr>
+                <td><strong>Tuesday</strong></td>
+                <td>3</td>
+                <td>2</td>
+                <td>1</td>
+                <td><span class="badge badge-warning">67%</span></td>
+              </tr>
+              <tr>
+                <td><strong>Wednesday</strong></td>
+                <td>3</td>
+                <td>3</td>
+                <td>0</td>
+                <td><span class="badge badge-success">100%</span></td>
+              </tr>
+              <tr>
+                <td><strong>Thursday</strong></td>
+                <td>3</td>
+                <td>3</td>
+                <td>0</td>
+                <td><span class="badge badge-success">100%</span></td>
+              </tr>
+              <tr>
+                <td><strong>Friday</strong></td>
+                <td>3</td>
+                <td>2</td>
+                <td>1</td>
+                <td><span class="badge badge-warning">67%</span></td>
+              </tr>
+              <tr>
+                <td><strong>Saturday</strong></td>
+                <td>3</td>
+                <td>3</td>
+                <td>0</td>
+                <td><span class="badge badge-success">100%</span></td>
+              </tr>
+              <tr>
+                <td><strong>Sunday</strong></td>
+                <td>3</td>
+                <td>2</td>
+                <td>1</td>
+                <td><span class="badge badge-warning">67%</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        
+        <div class="insight-card">
+          <h4><i class="fas fa-lightbulb"></i> Insight</h4>
+          <p>Your adherence is good overall (89%). However, we noticed you tend to miss doses on Tuesdays, Fridays, and Sundays. Consider setting additional reminders for these days.</p>
+        </div>
+        
+        <div class="insight-card">
+          <h4><i class="fas fa-star"></i> Achievement</h4>
+          <p>You've maintained a 90%+ adherence rate for the past 2 weeks! Keep up the great work to maintain your health goals.</p>
+        </div>
+      </div>
+      
+      <!-- PAGE 5: REMINDERS -->
+      <div id="reminders" class="page">
+        <h2><i class="fas fa-bell"></i> Medication Reminders</h2>
+        
+        <div style="margin-bottom: 20px;">
+          <button class="btn btn-primary" onclick="openModal('addReminderModal')">
+            <i class="fas fa-plus"></i> Add Reminder
+          </button>
+        </div>
+        
+        <h3 style="color: #333; margin: 25px 0 15px 0;">Active Reminders</h3>
+        <ul class="reminder-list" id="remindersList"></ul>
+        
+        <h3 style="color: #333; margin: 25px 0 15px 0;">Reminder Settings</h3>
+        <div class="form-group">
+          <label><i class="fas fa-bell"></i> Reminder Method</label>
+          <select id="reminderMethod">
+            <option selected>Push Notification</option>
+            <option>Email</option>
+            <option>SMS</option>
+            <option>All Methods</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label><i class="fas fa-hourglass-start"></i> Advance Notice</label>
+          <select id="advanceNotice">
+            <option>5 minutes before</option>
+            <option selected>15 minutes before</option>
+            <option>30 minutes before</option>
+            <option>1 hour before</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label style="display: flex; align-items: center; cursor: pointer;">
+            <input type="checkbox" id="dndCheckbox" checked style="margin-right: 8px; cursor: pointer; width: auto;">
+            <span>Enable do-not-disturb mode between 10 PM - 7 AM</span>
+          </label>
+        </div>
+        
+        <button class="btn btn-primary" onclick="saveReminderSettings()">
+          <i class="fas fa-save"></i> Save Settings
+        </button>
+      </div>
+      
+      <!-- PAGE 6: ANALYTICS -->
+      <div id="analytics" class="page">
+        <h2><i class="fas fa-analytics"></i> Advanced Analytics</h2>
+        
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h3>Total Doses</h3>
+            <div class="value">287</div>
+          </div>
+          <div class="stat-card">
+            <h3>Doses Taken</h3>
+            <div class="value">253</div>
+          </div>
+          <div class="stat-card">
+            <h3>Doses Missed</h3>
+            <div class="value">34</div>
+          </div>
+        </div>
+        
+        <div class="chart-container">
+          <h3 style="margin-bottom: 15px; color: #333;">Monthly Adherence Comparison</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Month</th>
+                <th>Adherence Rate</th>
+                <th>Progress</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>September</strong></td>
+                <td>82%</td>
+                <td><div class="progress-bar"><div class="progress-fill" style="width: 82%"></div></div></td>
+                <td><span class="badge badge-warning">Fair</span></td>
+              </tr>
+              <tr>
+                <td><strong>October</strong></td>
+                <td>87%</td>
+                <td><div class="progress-bar"><div class="progress-fill" style="width: 87%"></div></div></td>
+                <td><span class="badge badge-info">Good</span></td>
+              </tr>
+              <tr>
+                <td><strong>November</strong></td>
+                <td>91%</td>
+                <td><div class="progress-bar"><div class="progress-fill" style="width: 91%"></div></div></td>
+                <td><span class="badge badge-success">Excellent</span></td>
+              </tr>
+              <tr>
+                <td><strong>December</strong></td>
+                <td>89%</td>
+                <td><div class="progress-bar"><div class="progress-fill" style="width: 89%"></div></div></td>
+                <td><span class="badge badge-success">Excellent</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        
+        <div class="insight-card">
+          <h4><i class="fas fa-chart-line"></i> Trend Analysis</h4>
+          <p>Your adherence has improved significantly over the past 4 months, increasing from 82% to 89%. This positive trend indicates better medication management habits.</p>
+        </div>
+        
+        <div class="insight-card">
+          <h4><i class="fas fa-heartbeat"></i> Health Impact</h4>
+          <p>Maintaining your current adherence rate can help you achieve better blood pressure control, improved diabetes management, and lower cholesterol levels. Keep up this excellent progress!</p>
+        </div>
+        
+        <div style="margin-top: 30px;">
+          <h3 style="color: #333; margin-bottom: 15px;">Export Options</h3>
+          <div class="button-group">
+            <button class="btn btn-secondary" onclick="exportData('pdf')">
+              <i class="fas fa-file-pdf"></i> Export PDF Report
+            </button>
+            <button class="btn btn-secondary" onclick="exportData('csv')">
+              <i class="fas fa-file-csv"></i> Export CSV Data
+            </button>
+            <button class="btn btn-secondary" onclick="shareWithDoctor()">
+              <i class="fas fa-share-alt"></i> Share with Doctor
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- MODALS -->
+  <div id="addMedicationModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Add New Medication</h3>
+        <button class="close-btn" onclick="closeModal('addMedicationModal')">&times;</button>
+      </div>
+      <form onsubmit="addMedication(event)">
+        <div class="form-group">
+          <label>Medication Name</label>
+          <input type="text" placeholder="e.g., Lisinopril" required>
+        </div>
+        <div class="form-group">
+          <label>Dosage</label>
+          <input type="text" placeholder="e.g., 10mg" required>
+        </div>
+        <div class="form-group">
+          <label>Frequency</label>
+          <select required>
+            <option value="">Select frequency</option>
+            <option value="Once daily">Once daily</option>
+            <option value="Twice daily">Twice daily</option>
+            <option value="Three times daily">Three times daily</option>
+            <option value="Every other day">Every other day</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Purpose/Indication</label>
+          <textarea placeholder="Why are you taking this medication?" required></textarea>
+        </div>
+        <div class="button-group">
+          <button type="submit" class="btn btn-primary">Add Medication</button>
+          <button type="button" class="btn btn-secondary" onclick="closeModal('addMedicationModal')">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  
+  <div id="addReminderModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Add New Reminder</h3>
+        <button class="close-btn" onclick="closeModal('addReminderModal')">&times;</button>
+      </div>
+      <form onsubmit="addReminder(event)">
+        <div class="form-group">
+          <label>Select Medication</label>
+          <select id="reminderMedicationSelect" name="medication" required>
+            <option value="">Choose a medication</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Reminder Time</label>
+          <input type="time" id="reminderTime" required>
+        </div>
+        <div class="form-group">
+          <label>Frequency</label>
+          <select id="reminderFrequency" required>
+            <option value="">Select frequency</option>
+            <option value="Daily">Daily</option>
+            <option value="Weekdays only">Weekdays only</option>
+            <option value="Weekends only">Weekends only</option>
+            <option value="Custom days">Custom days</option>
+          </select>
+        </div>
+        <div class="button-group">
+          <button type="submit" class="btn btn-primary">Add Reminder</button>
+          <button type="button" class="btn btn-secondary" onclick="closeModal('addReminderModal')">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  
+  <!-- Audio for tick-tock -->
+  <audio id="tickTockSound" preload="auto">
+    <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAAB9AAACABAAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj==" type="audio/wav">
+  </audio>
+
+  <script src="../JavaScript-files/script.js"></script>
+</body>
+</html>
