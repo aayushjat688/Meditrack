@@ -5,13 +5,109 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Intelligent Medication Adherence & Monitoring System</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="../Css-Files/style.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="container">
+  <!-- LOGIN SCREEN -->
+  <div id="loginScreen" class="login-screen active">
+    <div class="login-container">
+      <div class="login-card">
+        <div class="login-header">
+          <i class="fas fa-pills"></i>
+          <h1>MediTrack Pro</h1>
+          <p>Secure Login</p>
+        </div>
+
+        <!-- Phone Number Entry -->
+        <div id="phoneSection" class="login-section active">
+          <h2>Enter Your Phone Number</h2>
+          <form onsubmit="handlePhoneSubmit(event)">
+            <div class="form-group">
+              <label><i class="fas fa-phone"></i> Phone Number</label>
+              <div class="phone-input-group">
+                <span class="phone-prefix">+91</span>
+                <input 
+                  type="tel" 
+                  id="phoneInput" 
+                  placeholder="Enter 10-digit phone number"
+                  pattern="\d{10}"
+                  maxlength="10"
+                  inputmode="numeric"
+                  required
+                >
+              </div>
+              <small style="color: #666; margin-top: 8px;">We'll send an OTP to verify your identity</small>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px;">
+              <i class="fas fa-arrow-right"></i> Send OTP
+            </button>
+          </form>
+        </div>
+
+        <!-- OTP Entry -->
+        <div id="otpSection" class="login-section">
+          <h2>Enter OTP</h2>
+          <p class="phone-display" id="phoneDisplay">Verification code sent to +91-XXXXXXXXXX</p>
+          
+          <form onsubmit="handleOTPSubmit(event)">
+            <div class="otp-input-group">
+              <input type="text" class="otp-input" maxlength="1" inputmode="numeric" required>
+              <input type="text" class="otp-input" maxlength="1" inputmode="numeric" required>
+              <input type="text" class="otp-input" maxlength="1" inputmode="numeric" required>
+              <input type="text" class="otp-input" maxlength="1" inputmode="numeric" required>
+              <input type="text" class="otp-input" maxlength="1" inputmode="numeric" required>
+              <input type="text" class="otp-input" maxlength="1" inputmode="numeric" required>
+            </div>
+
+            <div class="otp-timer">
+              <small>Expires in: <span id="timerDisplay">60</span>s</small>
+              <button type="button" id="resendBtn" class="resend-btn" onclick="resendOTP()" disabled>
+                Resend OTP
+              </button>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 25px;">
+              <i class="fas fa-check"></i> Verify OTP
+            </button>
+            <button type="button" class="btn btn-secondary" style="width: 100%; margin-top: 10px;" onclick="backToPhone()">
+              <i class="fas fa-arrow-left"></i> Back
+            </button>
+          </form>
+        </div>
+
+        <!-- Success Message -->
+        <div id="successSection" class="login-section">
+          <div style="text-align: center; padding: 40px 0;">
+            <i class="fas fa-check-circle" style="font-size: 60px; color: #28a745; margin-bottom: 20px;"></i>
+            <h2 style="color: #28a745; margin-bottom: 10px;">Login Successful!</h2>
+            <p style="color: #666; margin-bottom: 30px;" id="successMessage">Welcome back!</p>
+            <button type="button" class="btn btn-primary" onclick="proceedToApp()" style="width: 100%;">
+              <i class="fas fa-home"></i> Go to Dashboard
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="login-footer">
+        <p style="font-size: 12px; color: #999;">
+          <i class="fas fa-shield-alt"></i> Your data is secure and encrypted
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APPLICATION -->
+  <div id="appContainer" class="container">
     <div class="header">
-      <h1><i class="fas fa-pills"></i> MediTrack Pro</h1>
-      <p>Intelligent Medication Adherence & Monitoring System</p>
+      <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+        <div>
+          <h1><i class="fas fa-pills"></i> MediTrack Pro</h1>
+          <p>Intelligent Medication Adherence & Monitoring System</p>
+        </div>
+        <button class="btn btn-secondary" onclick="logout()" style="margin-top: 0;">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </div>
       
       <div class="time-display">
         <div>
@@ -416,9 +512,9 @@
   
   <!-- Audio for tick-tock -->
   <audio id="tickTockSound" preload="auto">
-    <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAAB9AAACABAAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj==" type="audio/wav">
+    <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAAB9AAACABAAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBg==" type="audio/wav">
   </audio>
 
-  <script src="../JavaScript-files/script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
